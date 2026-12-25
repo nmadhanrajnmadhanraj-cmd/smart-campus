@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | Student Portal</title>
+<style>
+:root{--ink:#17233b;--muted:#68758d;--blue:#315efb;--cyan:#21c6d7;--bg:#f4f7fc;--line:#e5eaf3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#172b62,#315efb 65%,#21b9d1);color:white;padding:24px max(5vw,22px) 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1180px;margin:auto}.brand{font-size:1.25rem;font-weight:800;letter-spacing:.2px}.brand span{color:#8df3ef}.tag{font-size:.85rem;opacity:.88}
+.hero{max-width:1180px;margin:30px auto 0}.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 8px}.hero p{margin:0;color:#e3eaff}
+.shell{max-width:1180px;margin:26px auto;padding:0 20px 50px;display:grid;grid-template-columns:245px 1fr;gap:22px}
+nav,.panel,.welcome,.tile{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #263a6810}
+nav{padding:14px;height:max-content;position:sticky;top:16px}nav h3{font-size:.75rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);padding:0 10px}
+.navbtn{width:100%;border:0;background:transparent;text-align:left;padding:12px 13px;margin:3px 0;border-radius:11px;color:#44516b;font-weight:650;cursor:pointer;font-size:.94rem}.navbtn:hover,.navbtn.active{background:#edf2ff;color:var(--blue)}
+main{min-width:0}.welcome{padding:20px 22px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px}.welcome h2{margin:0 0 5px;font-size:1.15rem}.welcome p{margin:0;color:var(--muted);font-size:.9rem}.pill{background:#e9fbf7;color:#07856f;padding:7px 11px;border-radius:30px;font-size:.78rem;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.tile{padding:17px}.tile .emoji{font-size:1.5rem}.tile h3{font-size:.98rem;margin:12px 0 4px}.tile p{font-size:.82rem;color:var(--muted);margin:0}
+.panel{padding:23px}.panel h2{margin:0 0 5px;font-size:1.35rem}.sub{color:var(--muted);margin:0 0 20px;font-size:.9rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:.85rem;font-weight:700;color:#40506b}input,select,textarea{width:100%;border:1px solid #dce3ef;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315efb18}textarea{min-height:105px;resize:vertical}.actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:750;cursor:pointer;background:var(--blue);color:white}.btn.secondary{background:#edf1f8;color:#40506b}.notice{background:#fff8e8;border:1px solid #f4dfaa;color:#76530a;padding:12px 14px;border-radius:11px;font-size:.85rem;margin-bottom:17px}.hidden{display:none}.small{font-size:.8rem;color:var(--muted);line-height:1.5}.status{margin-top:14px;padding:12px;border-radius:10px;background:#eaf9f2;color:#14734f;display:none}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:0 20px 28px}
+@media(max-width:800px){.shell{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto;gap:5px}nav h3{display:none}.navbtn{white-space:nowrap;width:auto}.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}form{grid-template-columns:1fr}.field.full{grid-column:auto}.actions{grid-column:auto}.top{align-items:flex-start;flex-direction:column}}
+@media print{header,nav,.welcome,.tiles,.actions,footer{display:none!important}.shell{display:block;margin:0;padding:0}.panel{box-shadow:none;border:0}.panel form{display:block}.field{margin-bottom:12px}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="brand">🎓 Campus<span>Connect</span></div><div class="tag">STUDENT SELF-SERVICE PORTAL</div></div>
+  <div class="hero"><h1>Your campus requests, in one place.</h1><p>Apply, request certificates and manage student services with ease.</p></div>
+</header>
+<div class="shell">
+<nav aria-label="Student services">
+  <h3>Services</h3>
+  <button class="navbtn active" data-page="home">🏠 Dashboard</button>
+  <button class="navbtn" data-page="leave">📝 Leave application</button>
+  <button class="navbtn" data-page="bonafide">📄 Bonafide certificate</button>
+  <button class="navbtn" data-page="bus">🚌 Bus pass</button>
+  <button class="navbtn" data-page="fees">💳 Fees payment</button>
+  <button class="navbtn" data-page="other">📬 Other requests</button>
+</nav>
+<main>
+<section id="home">
+  <div class="welcome"><div><h2>Welcome to CampusConnect 👋</h2><p>Choose a service below to submit a student request.</p></div><span class="pill">Student portal</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="emoji">📝</div><h3>Leave application</h3><p>Submit a leave request to your department.</p></div>
+    <div class="tile"><div class="emoji">📄</div><h3>Bonafide certificate</h3><p>Request a certificate for an official purpose.</p></div>
+    <div class="tile"><div class="emoji">🚌</div><h3>Bus pass</h3><p>Apply for a new pass or request renewal.</p></div>
+    <div class="tile"><div class="emoji">💳</div><h3>Fees payment</h3><p>Record payment details or view payment instructions.</p></div>
+    <div class="tile"><div class="emoji">📬</div><h3>Other requests</h3><p>Send a general request to the college office.</p></div>
+    <div class="tile"><div class="emoji">🖨️</div><h3>Print your request</h3><p>Use the print button after filling a form.</p></div>
+  </div>
+  <div class="panel"><h2>Before you submit</h2><p class="sub">This is a front-end demo website. Requests are not automatically sent to your college. Connect it to your college's approved server or office system for real submissions.</p><div class="notice">🔒 Do not enter passwords, OTPs, full card details or sensitive identity numbers on this demo page.</div></div>
+</section>
+
+<section id="leave" class="panel hidden">
+  <h2>Leave application</h2><p class="sub">Fill in the details and prepare your leave request.</p>
+  <form data-form="Leave application">
+    <div class="field"><label>Student name</label><input name="Student name" required placeholder="Enter your full name"></div>
+    <div class="field"><label>Register number</label><input name="Register number" required placeholder="Enter register number"></div>
+    <div class="field"><label>Department / Class</label><input name="Department / Class" required placeholder="e.g. B.Tech IT - I Year"></div>
+    <div class="field"><label>Leave type</label><select name="Leave type"><option>Personal</option><option>Medical</option><option>Family function</option><option>Other</option></select></div>
+    <div class="field"><label>From date</label><input type="date" name="From date" required></div>
+    <div class="field"><label>To date</label><input type="date" name="To date" required></div>
+    <div class="field full"><label>Reason for leave</label><textarea name="Reason" required placeholder="Briefly explain the reason"></textarea></div>
+    <div class="field full"><label>Parent / guardian contact (optional)</label><input name="Parent contact" placeholder="Phone number"></div>
+    <div class="actions"><button class="btn" type="submit">Prepare application</button><button class="btn secondary" type="button" onclick="window.print()">Print</button></div>
+  </form><div class="status" role="status"></div>
+</section>
+
+<section id="bonafide" class="panel hidden">
+  <h2>Bonafide certificate request</h2><p class="sub">Request a bonafide certificate from your college office.</p>
+  <form data-form="Bonafide certificate request">
+    <div class="field"><label>Student name</label><input name="Student name" required></div>
+    <div class="field"><label>Register number</label><input name="Register number" required></div>
+    <div class="field"><label>Department / Year</label><input name="Department / Year" required placeholder="e.g. B.Tech IT, I Year"></div>
+    <div class="field"><label>Purpose</label><select name="Purpose"><option>Scholarship</option><option>Bank account</option><option>Travel concession</option><option>Education loan</option><option>Other</option></select></div>
+    <div class="field"><label>Required date</label><input type="date" name="Required date" required></div>
+    <div class="field"><label>Number of copies</label><input type="number" name="Copies" min="1" max="10" value="1" required></div>
+    <div class="field full"><label>Additional information</label><textarea name="Additional information" placeholder="Any details for the office"></textarea></div>
+    <div class="actions"><button class="btn" type="submit">Prepare request</button><button class="btn secondary" type="button" onclick="window.print()">Print</button></div>
+  </form><div class="status" role="status"></div>
+</section>
+
+<section id="bus" class="panel hidden">
+  <h2>College bus pass</h2><p class="sub">Apply for a new bus pass or request a renewal.</p>
+  <form data-form="College bus pass request">
+    <div class="field"><label>Student name</label><input name="Student name" required></div>
+    <div class="field"><label>Register number</label><input name="Register number" required></div>
+    <div class="field"><label>Request type</label><select name="Request type"><option>New pass</option><option>Renewal</option><option>Replacement</option></select></div>
+    <div class="field"><label>Route / Bus number</label><input name="Route / Bus number" required placeholder="Enter route or bus number"></div>
+    <div class="field"><label>Boarding point</label><input name="Boarding point" required></div>
+    <div class="field"><label>Academic year</label><input name="Academic year" placeholder="e.g. 2026-2027" required></div>
+    <div class="field full"><label>Address / route notes</label><textarea name="Route notes" placeholder="Optional travel details"></textarea></div>
+    <div class="actions"><button class="btn" type="submit">Prepare bus pass request</button><button class="btn secondary" type="button" onclick="window.print()">Print</button></div>
+  </form><div class="status" role="status"></div>
+</section>
+
+<section id="fees" class="panel hidden">
+  <h2>Fees payment</h2><p class="sub">Use your college's official payment portal for actual payments.</p>
+  <div class="notice">⚠️ This demo does not process payments. Never share your card number, CVV, UPI PIN or OTP here.</div>
+  <form data-form="Fees payment record">
+    <div class="field"><label>Student name</label><input name="Student name" required></div>
+    <div class="field"><label>Register number</label><input name="Register number" required></div>
+    <div class="field"><label>Fee category</label><select name="Fee category"><option>Tuition fee</option><option>Exam fee</option><option>Bus fee</option><option>Hostel fee</option><option>Other</option></select></div>
+    <div class="field"><label>Amount (₹)</label><input type="number" name="Amount" min="1" step="0.01" required></div>
+    <div class="field"><label>Payment status</label><select name="Payment status"><option>Not paid yet</option><option>Paid - reference available</option></select></div>
+    <div class="field"><label>Transaction reference (optional)</label><input name="Transaction reference" placeholder="Reference number only"></div>
+    <div class="field full"><label>Notes</label><textarea name="Notes" placeholder="Do not enter bank or card credentials"></textarea></div>
+    <div class="actions"><button class="btn" type="submit">Prepare fee record</button><button class="btn secondary" type="button" onclick="window.print()">Print</button></div>
+  </form><div class="status" role="status"></div>
+</section>
+
+<section id="other" class="panel hidden">
+  <h2>Other student requests</h2><p class="sub">Send a request about another college service.</p>
+  <form data-form="General student request">
+    <div class="field"><label>Student name</label><input name="Student name" required></div>
+    <div class="field"><label>Register number</label><input name="Register number" required></div>
+    <div class="field"><label>Request category</label><select name="Request category"><option>ID card</option><option>Library</option><option>Hostel</option><option>Exam cell</option><option>Scholarship</option><option>Other</option></select></div>
+    <div class="field"><label>Department</label><input name="Department" required></div>
+    <div class="field full"><label>Request details</label><textarea name="Request details" required placeholder="Explain what you need"></textarea></div>
+    <div class="actions"><button class="btn" type="submit">Prepare request</button><button class="btn secondary" type="button" onclick="window.print()">Print</button></div>
+  </form><div class="status" role="status"></div>
+</section>
+</main>
+</div>
+<footer>CampusConnect demo • Follow your college's official process for approvals and payments.</footer>
+<script>
+const buttons=[...document.querySelectorAll('.navbtn')];
+function showPage(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));buttons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+buttons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('form').forEach(form=>{
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=new FormData(form);
+  const lines=[...data.entries()].map(([k,v])=>`${k}: ${v}`).join('\n');
+  const title=form.dataset.form;
+  const status=form.parentElement.querySelector('.status');
+  status.style.display='block';
+  status.textContent=`✓ ${title} details are ready. Use Print to create a paper copy. This request has not been submitted to your college.`;
+  let old=form.parentElement.querySelector('.preview');
+  if(old) old.remove();
+  const preview=document.createElement('div');preview.className='preview';
+  preview.style.cssText='white-space:pre-wrap;margin-top:15px;padding:15px;border:1px dashed #9aa9c4;border-radius:10px;background:#fbfcff;font-size:.9rem';
+  const heading=document.createElement('strong');heading.textContent=title.toUpperCase()+'\n\n';
+  preview.append(heading,document.createTextNode(lines));
+  status.after(preview);
+ });
+});
+</script>
+</body>
+</html>
